@@ -1,0 +1,13 @@
+attrition/AttritionRateCombiner.class
+attrition/SalaryStatsMapper.class
+attrition/AttritionRateReducer.class
+attrition/SalaryStatsDriver.class
+attrition/SalaryStatsReducer.class
+attrition/RecordCounter.class
+attrition/SalaryStatsCombiner.class
+attrition/CsvHelper.class
+attrition/AttritionRateMapper.class
+attrition/AttritionRateDriver.class
+attrition/JobReport.class
+attrition/SalaryStatsWritable.class
+attrition/AttritionCountWritable.class

@@ -1,0 +1,63 @@
+# Hadoop cluster for the Employee Attrition Analysis mini project
+# 1 NameNode + 1 DataNode (HDFS) and 1 ResourceManager + 1 NodeManager (YARN)
+#
+# Start : docker compose up -d     (or run .\start-hadoop.ps1)
+# Stop  : docker compose stop      (HDFS data is kept)
+# Reset : docker compose down      (HDFS data is deleted)
+
+services:
+  namenode:
+    image: apache/hadoop:3.4.1
+    container_name: namenode
+    hostname: namenode
+    command: ["hdfs", "namenode"]
+    ports:
+      - "9870:9870"   # HDFS web interface
+    env_file:
+      - ./hadoop/hadoop.env
+    environment:
+      ENSURE_NAMENODE_DIR: "/tmp/hadoop-root/dfs/name"   # formats HDFS the first time
+    volumes:
+      - ./data:/project/data          # the CSV files (to upload into HDFS)
+      - ./mapreduce:/project/mapreduce # the Java code and the compiled JAR
+      - ./output:/project/output      # results copied back from HDFS
+
+  datanode:
+    image: apache/hadoop:3.4.1
+    container_name: datanode
+    hostname: datanode
+    command: ["hdfs", "datanode"]
+    ports:
+      - "9864:9864"   # DataNode web interface
+    env_file:
+      - ./hadoop/hadoop.env
+    depends_on:
+      - namenode
+
+  resourcemanager:
+    image: apache/hadoop:3.4.1
+    container_name: resourcemanager
+    hostname: resourcemanager
+    command: ["yarn", "resourcemanager"]
+    ports:
+      - "8088:8088"   # YARN web interface (running / finished jobs)
+    env_file:
+      - ./hadoop/hadoop.env
+    volumes:
+      - ./data:/project/data
+      - ./mapreduce:/project/mapreduce
+      - ./output:/project/output
+    depends_on:
+      - namenode
+
+  nodemanager:
+    image: apache/hadoop:3.4.1
+    container_name: nodemanager
+    hostname: nodemanager
+    command: ["yarn", "nodemanager"]
+    ports:
+      - "8042:8042"   # NodeManager web interface
+    env_file:
+      - ./hadoop/hadoop.env
+    depends_on:
+      - resourcemanager

@@ -1,0 +1,13 @@
+/app/src/main/java/attrition/AttritionCountWritable.java
+/app/src/main/java/attrition/AttritionRateCombiner.java
+/app/src/main/java/attrition/AttritionRateDriver.java
+/app/src/main/java/attrition/AttritionRateMapper.java
+/app/src/main/java/attrition/AttritionRateReducer.java
+/app/src/main/java/attrition/CsvHelper.java
+/app/src/main/java/attrition/JobReport.java
+/app/src/main/java/attrition/RecordCounter.java
+/app/src/main/java/attrition/SalaryStatsCombiner.java
+/app/src/main/java/attrition/SalaryStatsDriver.java
+/app/src/main/java/attrition/SalaryStatsMapper.java
+/app/src/main/java/attrition/SalaryStatsReducer.java
+/app/src/main/java/attrition/SalaryStatsWritable.java
